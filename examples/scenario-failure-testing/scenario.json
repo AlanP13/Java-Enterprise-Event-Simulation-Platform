@@ -1,0 +1,24 @@
+{
+  "name": "failure-testing",
+  "description": "Delays + drops + retries under burst load.",
+  "loadProfile": {
+    "mode": "burst",
+    "events": 5000,
+    "burstSize": 500,
+    "burstIntervalMs": 1000
+  },
+  "failureModel": {
+    "delayMs": { "min": 10, "max": 250 },
+    "dropRate": 0.02,
+    "timeoutRate": 0.01,
+    "retries": { "maxAttempts": 3, "backoffMs": 200 }
+  },
+  "assertions": [
+    { "type": "maxDuplicateRate", "value": 0.001 },
+    { "type": "completionRate", "value": 0.98 }
+  ],
+  "outputs": {
+    "logLevel": "INFO",
+    "resultsPath": "./outputs/failure-testing"
+  }
+}

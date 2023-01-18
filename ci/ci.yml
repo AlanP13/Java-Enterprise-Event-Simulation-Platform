@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Java
+      uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: "17"
+
+    - name: Grant execute permission for Gradle wrapper
+      run: chmod +x platform/iot-simulator/gradlew
+
+    - name: Build & test
+      working-directory: platform/iot-simulator
+      run: ./gradlew clean test
+
+    - name: (Optional) Run smoke scenario
+      working-directory: platform/iot-simulator
+      run: ./gradlew run --args="--scenario ../../examples/scenario-failure-testing/scenario.json --config ../../configs/simConfig.json"

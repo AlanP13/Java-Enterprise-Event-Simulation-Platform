@@ -1,0 +1,4 @@
+{
+  "runtime": { "clock": "accelerated", "maxDurationSeconds": 60 },
+  "logging": { "level": "INFO" }
+}

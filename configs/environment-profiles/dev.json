@@ -1,0 +1,4 @@
+{
+  "runtime": { "clock": "realtime" },
+  "logging": { "level": "DEBUG" }
+}

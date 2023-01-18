@@ -1,0 +1,25 @@
+package ece448.iot_hub;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.core.env.Environment;
+import org.slf4j.LoggerFactory;
+import org.springframework.context.annotation.Bean;
+import org.eclipse.paho.client.mqttv3.MqttClient;
+import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
+import org.slf4j.Logger;
+@SpringBootApplication
+public class App {
+
+	@Bean(destroyMethod = "disconnect")
+	public MqttClient mqttClient(Environment env) throws Exception {
+		String broker = env.getProperty("mqtt.broker");
+		String clientId = env.getProperty("mqtt.clientId");
+		MqttClient mqtt = new MqttClient(broker, clientId, new MemoryPersistence());
+		mqtt.connect();
+		logger.info("MqttClient {} connected: {}", clientId, broker);
+		return mqtt;
+	}
+
+	private static final Logger logger = LoggerFactory.getLogger(App.class);
+}
