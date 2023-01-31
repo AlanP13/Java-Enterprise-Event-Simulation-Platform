@@ -3,3 +3,5 @@
 This changelog reconstructs the development history of the project.
 - 2023-01-18: debugging/improvements (reconstructed notes)
 
+- 2023-01-25: debugging/improvements (reconstructed notes)
+
